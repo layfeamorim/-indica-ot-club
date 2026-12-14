@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indica um lugar | OT club</title>
+<meta name="claude:search" content="Página de link na bio em formato de formulário, onde seguidoras indicam experiências wellness e lugares legais para treinar. A pessoa preenche nome do lugar, categoria, bairro, nota e motivo, e a indicação é registrada numa planilha. Visual lilás e roxo de clube feminino, com selo redondo e tipografia serifada itálica.">
+<link rel="icon" href="selo-ot-club.png">
+<meta property="og:title" content="Indica um lugar | OT club">
+<meta property="og:description" content="Conhece uma experiência wellness legal em Salvador? Indica pro clube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#E6DDF3,#1E1229);--card:light-dark(#fff,#2B1B3A);--ink:light-dark(#4B2E6B,#EFE7FA);--soft:light-dark(#6E5690,#C9B6E4);--acc:#9B6FC4;--line:light-dark(#D6C8EA,#45305A);--chip:light-dark(#F4EFFA,#362447)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px 48px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding-bottom:18px}
+.seal{width:132px;height:132px;margin:0 auto 14px;display:block;border-radius:50%;box-shadow:0 8px 24px -12px #4B2E6B}
+.script{font-family:"Great Vibes",cursive;font-size:30px;color:var(--acc);line-height:1}
+header h1{font-size:clamp(34px,9vw,46px);margin:4px 0 10px}
+header p{margin:0 auto;max-width:34ch;color:var(--soft)}
+</style>
+<div class="wrap">
+<header>
+  <img class="seal" src="selo-ot-club.png" alt="Selo OT club, Onde treinar em Salvador">
+
+  <div class="script">pras besties</div>
+  <h1>Conhece uma experiência wellness legal? Indica aqui</h1>
+  <p>Nós testamos e contamos tudo aqui no perfil.</p>
+</header>
+
+<style>
+form{background:var(--card);border-radius:28px;padding:22px 18px;box-shadow:0 10px 30px -18px #4B2E6B}
+fieldset{border:0;margin:0 0 20px;padding:0}
+legend,label.l{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.opt{font-weight:400;color:var(--soft);font-size:13px}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);background:var(--chip);border-radius:16px;padding:12px 14px;font-size:16px;min-height:48px}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--acc);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--chip);border-radius:999px;padding:9px 14px;min-height:44px;font-size:14px;font-weight:500;cursor:pointer}
+.chips button[aria-pressed=true]{background:#4B2E6B;border-color:#4B2E6B;color:#fff}
+.bows{display:flex;gap:6px}
+.bows button{width:48px;height:48px;border:0;background:none;cursor:pointer;padding:0;color:var(--line)}
+.bows button.on{color:var(--acc)}
+.bows svg{width:34px;height:34px}
+.hint{font-size:13px;color:var(--soft);margin-top:6px}
+.err{color:#C2185B;font-size:13px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input{border-color:#C2185B}
+.go{width:100%;border:0;border-radius:999px;background:#4B2E6B;color:#fff;font-weight:700;font-size:16px;padding:16px;min-height:54px;cursor:pointer}
+.go:hover{background:#5d3a84}
+.go:disabled{opacity:.6;cursor:wait}
+</style>
+<form id="f" novalidate>
+  <fieldset id="fs-nome">
+    <label class="l" for="nome">Nome do lugar</label>
+    <input type="text" id="nome" placeholder="Ex.: Studio de pilates no Rio Vermelho" autocomplete="off">
+    <div class="err">Conta pra gente qual é o lugar.</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Que tipo de experiência?</legend>
+    <div class="chips" id="cats"></div>
+  </fieldset>
+
+  <fieldset id="fs-bairro">
+    <label class="l" for="bairro">Bairro</label>
+    <input type="text" id="bairro" placeholder="Ex.: Barra, Pituba, Itaigara…" autocomplete="off">
+    <div class="err">Em que bairro fica?</div>
+  </fieldset>
+
+  <fieldset>
+    <label class="l" for="ig">@ do lugar <span class="opt">(opcional)</span></label>
+    <input type="text" id="ig" placeholder="@lugar" autocomplete="off" autocapitalize="off">
+  </fieldset>
+
+  <fieldset>
+    <legend>Sua nota de sommelier</legend>
+    <div class="bows" id="bows" role="radiogroup" aria-label="Nota de 1 a 5"></div>
+    <div class="hint" id="nota-txt">Toca nos halteres: de 1 a 5</div>
+  </fieldset>
+
+  <fieldset>
+    <label class="l" for="porque">Por que vale a pena? <span class="opt">(opcional)</span></label>
+    <textarea id="porque" placeholder="O que tem de diferente, preço, horário, vibe, aula preferida…"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <label class="l" for="eu">Seu @ <span class="opt">(opcional, pra gente te marcar)</span></label>
+    <input type="text" id="eu" placeholder="@voce" autocomplete="off" autocapitalize="off">
+  </fieldset>
+
+  <input type="text" id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+  <button class="go" type="submit" id="go">Enviar minha indicação</button>
+</form>
+
+<style>
+#sent,#done{display:none;background:var(--card);border-radius:28px;padding:26px 18px;text-align:center}
+#sent h2,#done h2{font-size:34px;margin:6px 0 8px}
+#sent p,#done p{color:var(--soft);margin:0 0 16px}
+.msg{text-align:left;white-space:pre-wrap;background:var(--chip);border:1.5px dashed var(--line);border-radius:18px;padding:14px;font-size:14px;margin:0 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:15px;min-height:52px;font-weight:700;text-decoration:none;margin-bottom:10px;border:0;cursor:pointer;font-size:16px}
+.b1{background:#4B2E6B;color:#fff}.b2{background:#25D366;color:#0b2a17}.b3{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ok{font-size:13px;color:var(--acc);min-height:20px;margin:-2px 0 8px}
+</style>
+<section id="sent" aria-live="polite" style="display:none">
+  <div class="script">obrigada, bestie</div>
+  <h2>Recebemos sua indicação!</h2>
+  <p>As sommeliers vão dar uma olhada. Se a gente testar, você vê tudo no perfil.</p>
+  <button class="btn b1" id="again2" type="button">Indicar outro lugar</button>
+  <a class="btn b3" href="https://instagram.com/ondetreinaremsalvador" target="_blank" rel="noopener">Seguir @ondetreinaremsalvador</a>
+</section>
+<section id="done" aria-live="polite">
+  <div class="script">obrigada, bestie</div>
+  <h2>Sua indicação tá pronta</h2>
+  <p id="done-p">Agora é só mandar pra gente. Copiamos o texto pra você, é só colar na DM.</p>
+  <div class="msg" id="msg"></div>
+  <div class="ok" id="ok"></div>
+  <a class="btn b1" id="dm" href="https://ig.me/m/ondetreinaremsalvador" target="_blank" rel="noopener">Copiar e mandar na DM</a>
+  <a class="btn b2" id="wa" href="#" target="_blank" rel="noopener" hidden>Mandar no WhatsApp</a>
+  <button class="btn b3" id="again" type="button">Indicar outro lugar</button>
+</section>
+
+<style>
+footer{text-align:center;margin-top:26px;font-size:14px;color:var(--soft)}
+footer a{color:var(--ink);font-weight:600}
+</style>
+<footer>
+  <a href="https://instagram.com/ondetreinaremsalvador" target="_blank" rel="noopener">@ondetreinaremsalvador</a><br>
+  Clube fit das besties de Salvador
+</footer>
+</div>
+
+<script>
+{
+// PASSO DO GUIA: cole entre as aspas o link do App da Web do Google (termina em /exec).
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxSO7na8zFKq47tPrqaPCWfKh2z5BdADYPLfEpL5xLdHb773oHtYjeRVwVJPe5lg4nA/exec";
+
+// Coloque aqui o WhatsApp do perfil (só números, com DDI e DDD). Ex.: "5571999999999". Vazio = botão escondido.
+const WA = "";
+
+const CATS = ["Academia","Pilates","Yoga","Corrida","Beach tennis","Funcional / cross","Dança","Luta","Aula ao ar livre","Spa e massagem","Comida saudável","Outro"];
+const LABELS = ["","Não indico tanto","Ok","Bom","Muito bom","Imperdível"];
+const $ = id => document.getElementById(id);
+let cat = "", nota = 0;
+
+const cats = $("cats");
+cats.innerHTML = CATS.map(c => `<button type="button" aria-pressed="false">${c}</button>`).join("");
+cats.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") !== "true";
+  for (const x of cats.children) x.setAttribute("aria-pressed", "false");
+  b.setAttribute("aria-pressed", String(on));
+  cat = on ? b.textContent : "";
+});
+
+const bow = '<svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><rect x="2" y="14" width="5" height="12" rx="2"/><rect x="7" y="9" width="7" height="22" rx="2.5"/><rect x="14" y="18" width="12" height="4" rx="1.5"/><rect x="26" y="9" width="7" height="22" rx="2.5"/><rect x="33" y="14" width="5" height="12" rx="2"/></svg>';
+const bows = $("bows");
+bows.innerHTML = [1,2,3,4,5].map(n => `<button type="button" role="radio" aria-checked="false" aria-label="Nota ${n}" data-n="${n}">${bow}</button>`).join("");
+bows.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  nota = +b.dataset.n === nota ? 0 : +b.dataset.n;
+  for (const x of bows.children) { const n = +x.dataset.n; x.classList.toggle("on", n <= nota); x.setAttribute("aria-checked", String(n === nota)); }
+  $("nota-txt").textContent = nota ? `${nota}/5 · ${LABELS[nota]}` : "Toca nos halteres: de 1 a 5";
+});
+
+const handle = v => { v = v.trim().replace(/^@+/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/\/.*$/, ""); return v ? "@" + v : ""; };
+let text = "";
+
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  let ok = true;
+  for (const id of ["nome","bairro"]) {
+    const bad = !$(id).value.trim();
+    $("fs-" + id).classList.toggle("bad", bad);
+    if (bad && ok) { $(id).focus(); ok = false; }
+  }
+  if (!ok) return;
+  const lines = [
+    "💜 Indicação pro OT club",
+    "",
+    "📍 Lugar: " + $("nome").value.trim(),
+    cat && "✨ Tipo: " + cat,
+    "🏙️ Bairro: " + $("bairro").value.trim(),
+    handle($("ig").value) && "📲 Insta: " + handle($("ig").value),
+    nota && `🏋️‍♀️ Minha nota: ${nota}/5 (${LABELS[nota]})`,
+    $("porque").value.trim() && "💬 Por que vale: " + $("porque").value.trim(),
+    handle($("eu").value) && "🙋‍♀️ Indicado por: " + handle($("eu").value)
+  ].filter(x => x !== false && x !== "" || x === "");
+  text = lines.filter((x, i) => x || i === 1).join("\n");
+  $("msg").textContent = text;
+  if (WA) { $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); $("wa").hidden = false; }
+  $("ok").textContent = "";
+  const data = {
+    nome: $("nome").value.trim(), tipo: cat, bairro: $("bairro").value.trim(),
+    instagram: handle($("ig").value), nota: nota || "", porque: $("porque").value.trim(),
+    indicadoPor: handle($("eu").value), site: $("site").value
+  };
+  const show = id => {
+    $("f").style.display = "none";
+    $(id).style.display = "block";
+    $(id).scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  if (!SHEET_URL.startsWith("https://script.google.com/")) { show("done"); return; }
+  $("go").disabled = true; $("go").textContent = "Enviando…";
+  fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
+    .then(() => show("sent"))
+    .catch(() => {
+      $("done-p").textContent = "A internet falhou na hora de enviar, mas sua indicação não se perde: copia o texto e manda na nossa DM.";
+      show("done");
+    })
+    .finally(() => { $("go").disabled = false; $("go").textContent = "Enviar minha indicação"; });
+});
+
+$("dm").addEventListener("click", () => {
+  try {
+    navigator.clipboard.writeText(text).then(
+      () => { $("ok").textContent = "Texto copiado! Cola na DM 💜"; },
+      () => { $("ok").textContent = "Não deu pra copiar sozinho: segura no texto acima e copia."; }
+    );
+  } catch (err) { $("ok").textContent = "Segura no texto acima pra copiar."; }
+});
+
+const again = () => {
+  $("f").reset(); cat = ""; nota = 0;
+  for (const x of cats.children) x.setAttribute("aria-pressed", "false");
+  for (const x of bows.children) { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); }
+  $("nota-txt").textContent = "Toca nos halteres: de 1 a 5";
+  for (const f of document.querySelectorAll(".bad")) f.classList.remove("bad");
+  $("done").style.display = "none";
+  $("sent").style.display = "none";
+  $("f").style.display = "block";
+  $("f").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+$("again").addEventListener("click", again);
+$("again2").addEventListener("click", again);
+}
+</script>
+</body>
+</html>
